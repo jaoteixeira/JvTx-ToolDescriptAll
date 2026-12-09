@@ -82,3 +82,7 @@ Extractor universal de packs `.hf` / `.pf`, con interfaz gráfica y línea de co
 ## 한국어
 
 `.hf` / `.pf` 팩용 범용 추출기입니다 (GUI 및 명령줄). Pack01과 Pack03을 열고, 형식을 자동으로 감지하며, 해시로 파일 이름을 복원하고, 추출·필터·리팩을 지원합니다. **Releases**에서 `JvTx-ToolDescriptAll.exe`를 내려받으세요.
+
+## License
+
+MIT © JvTx — see [LICENSE](LICENSE).
