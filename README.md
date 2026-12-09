@@ -8,6 +8,15 @@ Interface: English · Português (BR) · Español · 한국어
 
 ---
 
+> [!WARNING]
+> **Antivirus / SmartScreen:** some antivirus programs and Windows SmartScreen may flag the `.exe`. This is a **false positive**, common in Python apps packed with PyInstaller that have no paid **code-signing certificate**. The full source code is here, so you can review it or build the exe yourself (`build.bat`). If Windows shows "Windows protected your PC", click **More info → Run anyway**.
+>
+> 🇧🇷 **Antivírus:** é normal alguns antivírus/SmartScreen acusarem o `.exe`. É **falso positivo**, comum em apps Python empacotados com PyInstaller sem **certificado de assinatura digital** (pago). O código-fonte completo está aqui; você pode conferir ou compilar o exe você mesmo. No aviso do Windows, clique em **Mais informações → Executar assim mesmo**.
+>
+> 🇪🇸 **Antivirus:** es normal que algunos antivirus/SmartScreen marquen el `.exe`. Es un **falso positivo**, común en apps Python empaquetadas con PyInstaller sin **certificado de firma de código**. El código fuente completo está aquí. En el aviso de Windows, haz clic en **Más información → Ejecutar de todas formas**.
+>
+> 🇰🇷 **백신 경고:** 일부 백신/SmartScreen이 `.exe`를 탐지할 수 있습니다. 코드 서명 인증서가 없는 PyInstaller 앱에서 흔한 **오탐**입니다. 전체 소스 코드가 공개되어 있습니다. Windows 경고 창에서 **추가 정보 → 실행**을 누르세요.
+
 ## English
 
 ### Features
