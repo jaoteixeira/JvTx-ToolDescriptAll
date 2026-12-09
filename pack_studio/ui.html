@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JvTx - ToolDescriptAll</title>
+<style>
+  :root{
+    --glass: rgba(255,255,255,.075); --glass-strong: rgba(255,255,255,.12);
+    --stroke: rgba(255,255,255,.16); --hi: rgba(255,255,255,.35);
+    --text:#eef1fb; --muted:#9aa3c0; --accent:#7cc4ff; --accent2:#b28cff; --ok:#6ee7b7; --warn:#fbbf77;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;font:13px/1.45 "Segoe UI Variable","Segoe UI","Malgun Gothic",system-ui,sans-serif;color:var(--text);background:#0b0f1e}
+  .bg{position:fixed;inset:-20%;z-index:0;filter:blur(70px) saturate(140%);opacity:.9}
+  .blob{position:absolute;border-radius:50%;animation:drift 26s ease-in-out infinite alternate}
+  .b1{width:46vw;height:46vw;left:5%;top:8%;background:radial-gradient(circle,#3b5bff 0,transparent 65%)}
+  .b2{width:40vw;height:40vw;right:4%;top:2%;background:radial-gradient(circle,#a259ff 0,transparent 65%);animation-delay:-8s}
+  .b3{width:50vw;height:50vw;left:30%;bottom:-10%;background:radial-gradient(circle,#00b4d8 0,transparent 62%);animation-delay:-15s}
+  @keyframes drift{to{transform:translate(6vw,-5vh) scale(1.12)}}
+  .app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px;padding:16px 18px 12px}
+  .glass{background:linear-gradient(160deg,var(--glass-strong),var(--glass));border:1px solid var(--stroke);border-radius:var(--r);
+    backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+    box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 50px rgba(0,0,0,.35)}
+  header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+  .logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px rgba(124,196,255,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+  h1{margin:0;font-size:17px;font-weight:650;letter-spacing:.2px}
+  h1 .thin{font-weight:400;color:var(--muted)}
+  .sub{color:var(--muted);font-size:12px}
+  .spacer{flex:1}
+  button{font:inherit;color:var(--text);cursor:pointer;border:1px solid var(--stroke);border-radius:11px;padding:8px 14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .12s,background .2s,opacity .2s;white-space:nowrap}
+  button:hover{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1))}
+  button:active{transform:scale(.97)}
+  button.primary{border-color:rgba(124,196,255,.55);background:linear-gradient(180deg,rgba(124,196,255,.55),rgba(90,120,255,.35))}
+  button.small{padding:6px 10px;font-size:12px}
+  button.icon{width:36px;padding:8px 0;font-weight:700}
+  button:disabled{opacity:.4;pointer-events:none}
+  .packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pack{padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .pack.active{border-color:rgba(124,196,255,.6);box-shadow:inset 0 1px 0 var(--hi),0 0 0 3px rgba(124,196,255,.15),0 18px 50px rgba(0,0,0,.35)}
+  .badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:15px;background:rgba(255,255,255,.08);border:1px solid var(--stroke)}
+  .pack.loaded .badge{background:linear-gradient(135deg,rgba(124,196,255,.45),rgba(178,140,255,.4))}
+  .pinfo{flex:1;min-width:0}
+  .pname{font-weight:600;font-size:14px}
+  .ppath{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chips{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+  .chip{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+  .chip.ok{color:var(--ok)} .chip.warn{color:var(--warn)}
+  main{display:grid;grid-template-columns:1fr 330px;gap:12px;min-height:0}
+  .browser{display:flex;flex-direction:column;min-height:0;padding:12px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:thin}
+  .tabs::-webkit-scrollbar{height:6px}.tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:6px}
+  .tab{flex:none;padding:6px 12px;border-radius:20px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);box-shadow:none}
+  .tab b{font-weight:600;color:var(--text);margin-left:6px;opacity:.7}
+  .tab.on{color:var(--text);background:linear-gradient(180deg,rgba(124,196,255,.4),rgba(90,120,255,.22));border-color:rgba(124,196,255,.55)}
+  .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .search{flex:1;position:relative;min-width:120px}
+  .search input{width:100%;font:inherit;color:var(--text);padding:8px 12px 8px 32px;border-radius:12px;border:1px solid var(--stroke);background:rgba(0,0,0,.18);outline:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+  .search input:focus{border-color:rgba(124,196,255,.6)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.6}
+  .seg{display:flex;padding:3px;border-radius:11px;background:rgba(0,0,0,.2);border:1px solid var(--stroke)}
+  .seg button{border:0;background:none;box-shadow:none;padding:5px 10px;border-radius:8px;color:var(--muted)}
+  .seg button.on{background:rgba(255,255,255,.16);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+  .lang button{padding:6px 9px;font-weight:600;letter-spacing:.3px}
+  .thead,.row{display:grid;grid-template-columns:30px 1fr 96px 64px;align-items:center;gap:8px;padding:0 10px}
+  .thead{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;height:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .list{flex:1;overflow:auto;position:relative;min-height:0}
+  .list::-webkit-scrollbar{width:10px}.list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+  .row{height:30px;position:absolute;left:0;right:0;border-radius:9px;cursor:pointer;user-select:none}
+  .row:hover{background:rgba(255,255,255,.06)}
+  .row.sel{background:rgba(124,196,255,.16)}
+  .row .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .p.hash{color:var(--warn)}
+  .row .s{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .row .t{color:var(--muted);text-transform:uppercase;font-size:11px}
+  .chk{width:16px;height:16px;border-radius:5px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+  .chk::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+  .sel .chk,.chk.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+  .sel .chk::after,.chk.on::after{opacity:1}
+  .chk.part{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+  .chk.part::after{opacity:1;border-left:0;transform:none;width:8px;height:0}
+  .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+  .footbar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding-top:8px;gap:8px}
+  aside{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .card{padding:14px 16px}
+  .card h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:600}
+  .dest{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .dest .path{flex:1;min-width:0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.2);border:1px solid var(--stroke);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
+  .actions{display:grid;gap:8px}
+  .actions button{text-align:left;display:flex;justify-content:space-between}
+  label.opt{display:flex;align-items:center;gap:8px;color:var(--muted);margin-top:10px;cursor:pointer}
+  .progress{height:8px;border-radius:8px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,.08)}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s;box-shadow:0 0 16px rgba(124,196,255,.6)}
+  .ptext{color:var(--muted);font-size:11.5px;margin-top:6px;min-height:16px}
+  .log{flex:1;min-height:0;display:flex;flex-direction:column}
+  .logbox{flex:1;overflow:auto;font:11.5px/1.5 "Cascadia Code",Consolas,"Malgun Gothic",monospace;color:#c9d1ee;white-space:pre-wrap;word-break:break-word}
+  .logbox div{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  footer{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:12px;color:var(--muted)}
+  .credit{text-decoration:none;cursor:pointer;font-weight:650;letter-spacing:.3px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .credit:hover{filter:brightness(1.3)}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  /* tutorial */
+  .overlay{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(5,8,20,.55);backdrop-filter:blur(6px)}
+  .overlay.show{display:grid}
+  .tour{width:min(560px,92vw);padding:26px 28px 20px}
+  .tour .step{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+  .tour h2{margin:6px 0 10px;font-size:20px}
+  .tour p{margin:0 0 8px;color:#d5dbf2;line-height:1.6}
+  .tour .ico{font-size:30px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,rgba(124,196,255,.35),rgba(178,140,255,.3));border:1px solid var(--stroke)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .dots i.on{background:var(--accent);width:20px;border-radius:6px}
+  .tour .nav{display:flex;align-items:center;gap:8px;margin-top:18px}
+  kbd{font:11px Consolas,monospace;padding:1px 6px;border-radius:5px;border:1px solid var(--stroke);background:rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="app">
+  <header class="glass">
+    <div class="logo">JT</div>
+    <div><h1>JvTx <span class="thin">-</span> ToolDescriptAll</h1><div class="sub" data-i="subtitle"></div></div>
+    <div class="spacer"></div>
+    <div class="seg lang" id="lang">
+      <button data-l="en" title="English">EN</button><button data-l="pt" title="Português">PT</button><button data-l="es" title="Español">ES</button><button data-l="ko" title="한국어">KR</button>
+    </div>
+    <button class="icon" onclick="tour(0)" data-it="help">?</button>
+    <button onclick="api().add_names()" data-i="addNames" data-it="addNamesTip"></button>
+    <button class="primary" onclick="api().pick_data()" data-i="openData"></button>
+  </header>
+
+  <section class="packs">
+    <div class="pack glass" id="pack01" onclick="setActive('01')">
+      <div class="badge">01</div>
+      <div class="pinfo"><div class="pname">Pack01</div><div class="ppath" id="path01" data-i="noFile"></div><div class="chips" id="chips01"></div></div>
+      <button onclick="event.stopPropagation();api().pick_pack('01')" data-i="select"></button>
+    </div>
+    <div class="pack glass" id="pack03" onclick="setActive('03')">
+      <div class="badge">03</div>
+      <div class="pinfo"><div class="pname">Pack03</div><div class="ppath" id="path03" data-i="noFile"></div><div class="chips" id="chips03"></div></div>
+      <button onclick="event.stopPropagation();api().pick_pack('03')" data-i="select"></button>
+    </div>
+  </section>
+
+  <main>
+    <section class="browser glass">
+      <div class="tabs" id="tabs"></div>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" data-ip="search" oninput="applyFilter()">
+        </div>
+        <div class="seg" id="seg">
+          <button class="on" data-f="all" data-i="fAll"></button><button data-f="named" data-i="fNamed"></button><button data-f="hash" data-i="fHash"></button>
+        </div>
+        <button class="small" onclick="selectView(true)" data-i="selAll"></button>
+        <button class="small" onclick="selectView(false)" data-i="selNone"></button>
+      </div>
+      <div class="thead"><span class="chk" id="chkAll" onclick="toggleAll()" data-it="selAllTip"></span><span data-i="colPath"></span><span style="text-align:right" data-i="colSize"></span><span data-i="colType"></span></div>
+      <div class="list" id="list"><div id="spacer"></div><div class="empty" id="empty" data-i="empty"></div></div>
+      <div class="footbar"><span id="countText">—</span><span id="selText"></span></div>
+    </section>
+
+    <aside>
+      <div class="card glass">
+        <h3 data-i="destination"></h3>
+        <div class="dest"><div class="path" id="outPath" data-it="destTip"></div><button class="small" onclick="pickOut()" data-i="change"></button></div>
+        <div class="actions">
+          <button class="primary" id="bSel" onclick="doExtract(true)"><span data-i="extractSel"></span> <span id="selN">0</span></button>
+          <button id="bAll" onclick="doExtract(false)"><span data-i="extractAll"></span> <span>⤓</span></button>
+          <button id="bRepack" onclick="doRepack()"><span data-i="repack"></span> <span>⤒</span></button>
+          <button id="bReload" onclick="active&&api().reload(active)"><span data-i="reload"></span> <span>↻</span></button>
+        </div>
+        <label class="opt"><input type="checkbox" id="over"> <span data-i="overwrite"></span></label>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div class="ptext" id="ptext"></div>
+      </div>
+      <div class="card glass log">
+        <h3 data-i="activity"></h3>
+        <div class="logbox" id="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="glass">
+    <span data-ih="footer"></span>
+    <a class="credit" href="#" onclick="api().open_link();return false" data-it="discordTip"><span data-i="madeBy"></span>&nbsp; <svg width="14" height="11" viewBox="0 0 71 55" fill="#8ea6ff" style="vertical-align:-1px"><path d="M60 4.6A58 58 0 0 0 45.6 0l-1.8 3.7a54 54 0 0 0-16.6 0L25.4 0A58 58 0 0 0 11 4.6C1.9 18.2-.6 31.5.6 44.6A59 59 0 0 0 18.4 55l3.6-5.9a38 38 0 0 1-5.7-2.7l1.4-1.1a41 41 0 0 0 35.6 0l1.4 1.1a38 38 0 0 1-5.7 2.7l3.6 5.9a59 59 0 0 0 17.8-10.4C71.8 29.4 68 16.2 60 4.6ZM23.7 36.6c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2 6.5 3.3 6.4 7.2c0 4-2.8 7.2-6.4 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2 6.5 3.3 6.4 7.2c0 4-2.8 7.2-6.4 7.2Z"/></svg></a>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="tour glass">
+    <div class="ico" id="tIco"></div>
+    <div class="step" id="tStep"></div>
+    <h2 id="tTitle"></h2>
+    <div id="tBody"></div>
+    <div class="nav">
+      <div class="dots" id="tDots"></div>
+      <div class="spacer"></div>
+      <button class="small" onclick="closeTour()" data-i="tSkip"></button>
+      <button class="small" id="tBack" onclick="tour(step-1)" data-i="tBack"></button>
+      <button class="small primary" id="tNext" onclick="step<TOUR.length-1?tour(step+1):closeTour()"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const I18N = {
+ en:{subtitle:"Universal .hf / .pf pack extractor",addNames:"+ Name list",addNamesTip:"CSV/TXT with Data\\... paths to name hashed files",openData:"Open Data folder",help:"How to use",noFile:"No file selected",select:"Select",search:"Search files…",fAll:"All",fNamed:"Named",fHash:"Hash",selAll:"Select all",selNone:"Clear",selAllTip:"Select / clear everything in this tab",colPath:"Path",colSize:"Size",colType:"Type",empty:"Select Pack01 and/or Pack03 to begin.",destination:"Destination",change:"Change",destTip:"Folder where files will be extracted",actions:"Actions",extractAll:"Extract whole pack",extractSel:"Extract selected",repack:"Repack folder",reload:"Reload pack",overwrite:"Overwrite existing files",activity:"Activity",footer:"Unnamed files are saved as <b>HASH.ext</b> · discovered names are kept in nomes.txt",madeBy:"Made by JvTx",discordTip:"Join the Discord",loading:"loading…",error:"error",modeIdx:".hf index",modeScan:".pf scan",files:"files",named:"named",of:"of",selected:"selected",reading:"Reading {a} of {b}",doneOpen:"Done · <a href='#' style='color:var(--accent)' onclick='api().open_folder({p});return false'>open folder</a>",confirmRepack:"Repack a folder (containing Data\\...) into Pack{s}?\n\nFiles are appended to the .pf and the .hf is updated. A .hf.bak backup is created the first time.",catAll:"All",catUnnamed:"Unnamed",tSkip:"Skip",tBack:"Back",tNext:"Next",tDone:"Start",tStep:"Step {n} of {t}"},
+ pt:{subtitle:"Extrator universal de packs .hf / .pf",addNames:"+ Lista de nomes",addNamesTip:"CSV/TXT com caminhos Data\\... para nomear arquivos por hash",openData:"Abrir pasta Data",help:"Como usar",noFile:"Nenhum arquivo selecionado",select:"Selecionar",search:"Buscar arquivos…",fAll:"Todos",fNamed:"Nomeados",fHash:"Hash",selAll:"Selecionar tudo",selNone:"Limpar",selAllTip:"Selecionar / limpar tudo desta aba",colPath:"Caminho",colSize:"Tamanho",colType:"Tipo",empty:"Selecione o Pack01 e/ou o Pack03 para começar.",destination:"Destino",change:"Alterar",destTip:"Pasta onde os arquivos serão extraídos",actions:"Ações",extractAll:"Extrair pack inteiro",extractSel:"Extrair selecionados",repack:"Reempacotar pasta",reload:"Recarregar pack",overwrite:"Sobrescrever arquivos existentes",activity:"Atividade",footer:"Arquivos sem nome saem como <b>HASH.ext</b> · nomes descobertos ficam salvos em nomes.txt",madeBy:"Feito por JvTx",discordTip:"Entrar no Discord",loading:"carregando…",error:"erro",modeIdx:"Índice .hf",modeScan:"Varredura do .pf",files:"arquivos",named:"nomeados",of:"de",selected:"selecionados",reading:"Lendo {a} de {b}",doneOpen:"Pronto · <a href='#' style='color:var(--accent)' onclick='api().open_folder({p});return false'>abrir pasta</a>",confirmRepack:"Reempacotar uma pasta (com Data\\...) dentro do Pack{s}?\n\nOs arquivos são anexados ao .pf e o .hf é atualizado. Um backup .hf.bak é criado na primeira vez.",catAll:"Tudo",catUnnamed:"Sem nome",tSkip:"Pular",tBack:"Voltar",tNext:"Próximo",tDone:"Começar",tStep:"Passo {n} de {t}"},
+ es:{subtitle:"Extractor universal de packs .hf / .pf",addNames:"+ Lista de nombres",addNamesTip:"CSV/TXT con rutas Data\\... para nombrar archivos por hash",openData:"Abrir carpeta Data",help:"Cómo usar",noFile:"Ningún archivo seleccionado",select:"Seleccionar",search:"Buscar archivos…",fAll:"Todos",fNamed:"Con nombre",fHash:"Hash",selAll:"Seleccionar todo",selNone:"Limpiar",selAllTip:"Seleccionar / limpiar todo en esta pestaña",colPath:"Ruta",colSize:"Tamaño",colType:"Tipo",empty:"Selecciona Pack01 y/o Pack03 para empezar.",destination:"Destino",change:"Cambiar",destTip:"Carpeta donde se extraerán los archivos",actions:"Acciones",extractAll:"Extraer pack completo",extractSel:"Extraer seleccionados",repack:"Reempaquetar carpeta",reload:"Recargar pack",overwrite:"Sobrescribir archivos existentes",activity:"Actividad",footer:"Los archivos sin nombre se guardan como <b>HASH.ext</b> · los nombres descubiertos se guardan en nomes.txt",madeBy:"Hecho por JvTx",discordTip:"Únete al Discord",loading:"cargando…",error:"error",modeIdx:"Índice .hf",modeScan:"Escaneo del .pf",files:"archivos",named:"con nombre",of:"de",selected:"seleccionados",reading:"Leyendo {a} de {b}",doneOpen:"Listo · <a href='#' style='color:var(--accent)' onclick='api().open_folder({p});return false'>abrir carpeta</a>",confirmRepack:"¿Reempaquetar una carpeta (con Data\\...) dentro de Pack{s}?\n\nLos archivos se añaden al .pf y se actualiza el .hf. La primera vez se crea una copia .hf.bak.",catAll:"Todo",catUnnamed:"Sin nombre",tSkip:"Omitir",tBack:"Atrás",tNext:"Siguiente",tDone:"Empezar",tStep:"Paso {n} de {t}"},
+ ko:{subtitle:"범용 .hf / .pf 팩 추출기",addNames:"+ 이름 목록",addNamesTip:"해시 파일 이름을 붙이기 위한 Data\\... 경로 CSV/TXT",openData:"Data 폴더 열기",help:"사용 방법",noFile:"선택된 파일 없음",select:"선택",search:"파일 검색…",fAll:"전체",fNamed:"이름 있음",fHash:"해시",selAll:"전체 선택",selNone:"선택 해제",selAllTip:"이 탭의 모든 항목 선택 / 해제",colPath:"경로",colSize:"크기",colType:"형식",empty:"시작하려면 Pack01 또는 Pack03을 선택하세요.",destination:"저장 위치",change:"변경",destTip:"파일을 추출할 폴더",actions:"작업",extractAll:"팩 전체 추출",extractSel:"선택 항목 추출",repack:"폴더 리팩",reload:"팩 다시 불러오기",overwrite:"기존 파일 덮어쓰기",activity:"활동",footer:"이름 없는 파일은 <b>HASH.ext</b>로 저장됩니다 · 찾은 이름은 nomes.txt에 저장됩니다",madeBy:"제작: JvTx",discordTip:"디스코드 참여",loading:"불러오는 중…",error:"오류",modeIdx:".hf 인덱스",modeScan:".pf 스캔",files:"파일",named:"이름 있음",of:"/",selected:"선택됨",reading:"{b} 중 {a} 읽는 중",doneOpen:"완료 · <a href='#' style='color:var(--accent)' onclick='api().open_folder({p});return false'>폴더 열기</a>",confirmRepack:"Data\\... 폴더를 Pack{s}에 리팩할까요?\n\n파일이 .pf 끝에 추가되고 .hf가 갱신됩니다. 처음 한 번 .hf.bak 백업이 만들어집니다.",catAll:"전체",catUnnamed:"이름 없음",tSkip:"건너뛰기",tBack:"이전",tNext:"다음",tDone:"시작",tStep:"{t}단계 중 {n}단계"}
+};
+const TOUR_TEXT = {
+ en:[["Welcome to ToolDescriptAll","<p>This tool opens game packs (<kbd>.hf</kbd> + <kbd>.pf</kbd>) and extracts their files. This short guide shows the whole flow.</p>"],
+     ["Open your packs","<p>Click <b>Open Data folder</b> and choose the game's <kbd>Data</kbd> folder: Pack01 and Pack03 load together.</p><p>Or use <b>Select</b> on each card to pick a <kbd>.hf</kbd> or <kbd>.pf</kbd> file. Click a card to switch between packs.</p>"],
+     ["Browse by category","<p>The tabs above the list are built from what is inside the pack (models, maps, quests, effects, interface…). Click a tab to see only that part.</p><p>Use the search box and the <b>All / Named / Hash</b> filter to narrow it down.</p>"],
+     ["Select files","<p>Click a row to mark or unmark it. <kbd>Shift</kbd>+click selects a range, <kbd>Ctrl</kbd>+<kbd>A</kbd> or <b>Select all</b> marks the whole tab, <b>Clear</b> unmarks everything.</p><p>The checkbox in the header marks the whole tab too.</p>"],
+     ["Choose where to extract","<p>In <b>Destination</b>, click <b>Change</b> to pick the output folder. Files keep their original folder structure (<kbd>Data\\...</kbd>).</p>"],
+     ["Extract","<p><b>Extract selected</b> saves only the marked files. <b>Extract whole pack</b> saves everything. Tick <b>Overwrite</b> to replace files that already exist.</p><p>When it finishes, click <b>open folder</b>.</p>"],
+     ["Names and repacking","<p>Files whose name is unknown are saved as <kbd>HASH.ext</kbd>. Add path lists with <b>+ Name list</b> to name them.</p><p><b>Repack folder</b> puts edited files back into the pack (a <kbd>.hf.bak</kbd> backup is created first). Reopen this guide anytime with <b>?</b>.</p>"]],
+ pt:[["Bem-vindo ao ToolDescriptAll","<p>Esta ferramenta abre packs de jogo (<kbd>.hf</kbd> + <kbd>.pf</kbd>) e extrai os arquivos. Este guia rápido mostra o fluxo completo.</p>"],
+     ["Abra os packs","<p>Clique em <b>Abrir pasta Data</b> e escolha a pasta <kbd>Data</kbd> do jogo: o Pack01 e o Pack03 carregam juntos.</p><p>Ou use <b>Selecionar</b> em cada cartão para escolher um arquivo <kbd>.hf</kbd> ou <kbd>.pf</kbd>. Clique num cartão para alternar entre os packs.</p>"],
+     ["Navegue por categoria","<p>As abas acima da lista são criadas a partir do que existe no pack (modelos, mapas, quests, efeitos, interface…). Clique numa aba para ver só aquela parte.</p><p>Use a busca e o filtro <b>Todos / Nomeados / Hash</b> para refinar.</p>"],
+     ["Selecione os arquivos","<p>Clique numa linha para marcar ou desmarcar. <kbd>Shift</kbd>+clique seleciona um intervalo, <kbd>Ctrl</kbd>+<kbd>A</kbd> ou <b>Selecionar tudo</b> marca a aba inteira, <b>Limpar</b> desmarca tudo.</p><p>A caixa no cabeçalho também marca a aba inteira.</p>"],
+     ["Escolha onde extrair","<p>Em <b>Destino</b>, clique em <b>Alterar</b> para escolher a pasta de saída. Os arquivos mantêm a estrutura original de pastas (<kbd>Data\\...</kbd>).</p>"],
+     ["Extraia","<p><b>Extrair selecionados</b> salva só os marcados. <b>Extrair pack inteiro</b> salva tudo. Marque <b>Sobrescrever</b> para substituir arquivos que já existem.</p><p>Ao terminar, clique em <b>abrir pasta</b>.</p>"],
+     ["Nomes e reempacotamento","<p>Arquivos com nome desconhecido saem como <kbd>HASH.ext</kbd>. Adicione listas de caminhos em <b>+ Lista de nomes</b> para nomeá-los.</p><p><b>Reempacotar pasta</b> devolve arquivos editados ao pack (antes é criado um backup <kbd>.hf.bak</kbd>). Reabra este guia quando quiser pelo botão <b>?</b>.</p>"]],
+ es:[["Bienvenido a ToolDescriptAll","<p>Esta herramienta abre packs de juego (<kbd>.hf</kbd> + <kbd>.pf</kbd>) y extrae sus archivos. Esta guía rápida muestra todo el proceso.</p>"],
+     ["Abre tus packs","<p>Haz clic en <b>Abrir carpeta Data</b> y elige la carpeta <kbd>Data</kbd> del juego: Pack01 y Pack03 se cargan juntos.</p><p>O usa <b>Seleccionar</b> en cada tarjeta para elegir un archivo <kbd>.hf</kbd> o <kbd>.pf</kbd>. Haz clic en una tarjeta para cambiar de pack.</p>"],
+     ["Navega por categoría","<p>Las pestañas sobre la lista se crean a partir del contenido del pack (modelos, mapas, misiones, efectos, interfaz…). Haz clic en una pestaña para ver solo esa parte.</p><p>Usa la búsqueda y el filtro <b>Todos / Con nombre / Hash</b> para afinar.</p>"],
+     ["Selecciona archivos","<p>Haz clic en una fila para marcarla o desmarcarla. <kbd>Shift</kbd>+clic selecciona un rango, <kbd>Ctrl</kbd>+<kbd>A</kbd> o <b>Seleccionar todo</b> marca toda la pestaña, <b>Limpiar</b> lo desmarca todo.</p><p>La casilla del encabezado también marca toda la pestaña.</p>"],
+     ["Elige dónde extraer","<p>En <b>Destino</b>, haz clic en <b>Cambiar</b> para elegir la carpeta de salida. Los archivos conservan su estructura de carpetas original (<kbd>Data\\...</kbd>).</p>"],
+     ["Extrae","<p><b>Extraer seleccionados</b> guarda solo los marcados. <b>Extraer pack completo</b> lo guarda todo. Marca <b>Sobrescribir</b> para reemplazar archivos existentes.</p><p>Al terminar, haz clic en <b>abrir carpeta</b>.</p>"],
+     ["Nombres y reempaquetado","<p>Los archivos con nombre desconocido se guardan como <kbd>HASH.ext</kbd>. Añade listas de rutas con <b>+ Lista de nombres</b> para nombrarlos.</p><p><b>Reempaquetar carpeta</b> devuelve archivos editados al pack (antes se crea una copia <kbd>.hf.bak</kbd>). Vuelve a abrir esta guía con <b>?</b>.</p>"]],
+ ko:[["ToolDescriptAll에 오신 것을 환영합니다","<p>이 도구는 게임 팩(<kbd>.hf</kbd> + <kbd>.pf</kbd>)을 열고 파일을 추출합니다. 이 짧은 안내에서 전체 사용 흐름을 보여 드립니다.</p>"],
+     ["팩 열기","<p><b>Data 폴더 열기</b>를 누르고 게임의 <kbd>Data</kbd> 폴더를 선택하세요. Pack01과 Pack03이 함께 열립니다.</p><p>또는 각 카드의 <b>선택</b>으로 <kbd>.hf</kbd> 또는 <kbd>.pf</kbd> 파일을 고르세요. 카드를 클릭하면 팩을 전환합니다.</p>"],
+     ["카테고리별 탐색","<p>목록 위의 탭은 팩 안의 내용(모델, 맵, 퀘스트, 이펙트, 인터페이스…)으로 만들어집니다. 탭을 누르면 해당 부분만 보입니다.</p><p>검색창과 <b>전체 / 이름 있음 / 해시</b> 필터로 범위를 좁히세요.</p>"],
+     ["파일 선택","<p>행을 클릭하면 선택하거나 해제합니다. <kbd>Shift</kbd>+클릭은 범위 선택, <kbd>Ctrl</kbd>+<kbd>A</kbd> 또는 <b>전체 선택</b>은 탭 전체 선택, <b>선택 해제</b>는 모두 해제합니다.</p><p>머리글의 체크박스로도 탭 전체를 선택할 수 있습니다.</p>"],
+     ["저장 위치 선택","<p><b>저장 위치</b>에서 <b>변경</b>을 눌러 출력 폴더를 고르세요. 파일은 원래 폴더 구조(<kbd>Data\\...</kbd>)를 유지합니다.</p>"],
+     ["추출","<p><b>선택 항목 추출</b>은 선택한 파일만, <b>팩 전체 추출</b>은 모든 파일을 저장합니다. 이미 있는 파일을 바꾸려면 <b>덮어쓰기</b>를 체크하세요.</p><p>완료되면 <b>폴더 열기</b>를 누르세요.</p>"],
+     ["이름과 리팩","<p>이름을 알 수 없는 파일은 <kbd>HASH.ext</kbd>로 저장됩니다. <b>+ 이름 목록</b>으로 경로 목록을 추가하면 이름이 붙습니다.</p><p><b>폴더 리팩</b>은 수정한 파일을 팩에 다시 넣습니다(먼저 <kbd>.hf.bak</kbd> 백업 생성). 이 안내는 <b>?</b> 버튼으로 언제든 다시 열 수 있습니다.</p>"]]
+};
+const TOUR_ICONS = ["✦","📂","🗂️","☑️","📁","⤓","🏷️"];
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+let LANG = store.get("lang") || "en";
+const T = (k, v={}) => (I18N[LANG][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+let TOUR = TOUR_TEXT.en, step = 0;
+
+const ROW = 30;
+const data = {"01": null, "03": null};
+let active = null, view = [], lastClick = -1, filter = "all", cat = "*", busy = false, outDir = "";
+const $ = id => document.getElementById(id);
+const api = () => window.pywebview.api;
+const fmt = n => n < 1024 ? n + " B" : n < 1048576 ? (n/1024).toFixed(1) + " KB" : n < 1073741824 ? (n/1048576).toFixed(1) + " MB" : (n/1073741824).toFixed(2) + " GB";
+const ext = p => { const i = p.lastIndexOf("."); return i > 0 ? p.slice(i+1) : ""; };
+const UNNAMED = "__sem_nome__";
+const catOf = p => { const a = p.indexOf("\\"), b = p.indexOf("\\", a+1); return b > a ? p.slice(a+1, b).toLowerCase() : "(raiz)"; };
+const sel = () => data[active].sel;
+
+// ---------- idioma
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = T(e.dataset.i));
+  document.querySelectorAll("[data-ih]").forEach(e => e.innerHTML = T(e.dataset.ih));
+  document.querySelectorAll("[data-ip]").forEach(e => e.placeholder = T(e.dataset.ip));
+  document.querySelectorAll("[data-it]").forEach(e => e.title = T(e.dataset.it));
+  [...document.querySelectorAll("#lang button")].forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+  TOUR = TOUR_TEXT[LANG];
+  ["01","03"].forEach(s => { if (data[s]) renderChips(s); });
+  renderTabs(); if (active) applyFilter(false); refreshButtons(); showOut();
+  if ($("overlay").classList.contains("show")) tour(step);
+}
+function setLang(l){ LANG = l; store.set("lang", l); applyLang(); if (window.pywebview) api().set_lang(l); }
+
+// ---------- eventos vindos do Python
+function onLog(m){ const d=document.createElement("div"); d.textContent=new Date().toLocaleTimeString().slice(0,5)+"  "+m; $("log").appendChild(d); $("log").scrollTop=1e9; }
+function onBusy(b){ busy=b; ["bAll","bSel","bRepack","bReload"].forEach(i=>$(i).disabled=b); refreshButtons(); }
+function onProgress(n,t){ $("bar").style.width = t ? Math.min(100,100*n/t)+"%" : "0"; $("ptext").textContent = !t ? "" : t>1e7 ? T("reading",{a:fmt(n),b:fmt(t)}) : `${n.toLocaleString()} / ${t.toLocaleString()}`; }
+function onDone(path){ $("ptext").innerHTML = T("doneOpen",{p:JSON.stringify(path).replace(/'/g,"&#39;")}); }
+function onOut(path){ outDir = path || ""; showOut(); }
+function showOut(){ $("outPath").textContent = outDir || "—"; $("outPath").title = outDir || T("destTip"); }
+function setPath(slot, pf){ const e=$("path"+slot); e.removeAttribute("data-i"); e.textContent = pf; e.title = pf; }
+function onPackState(slot, s){
+  setPath(slot, s.pf);
+  $("chips"+slot).innerHTML = s.state==="loading" ? `<span class="chip"><span class="spin"></span> ${T("loading")}</span>` : `<span class="chip warn">${T("error")}</span>`;
+}
+function onPackLoaded(slot, info, rows){
+  const cats = new Map();
+  rows.forEach((r, i) => { const c = r[2] ? catOf(r[0]) : UNNAMED; r[3] = c; cats.set(c, (cats.get(c)||0)+1); });
+  data[slot] = {info, rows, cats, sel: new Set(), cat: "*"};
+  $("pack"+slot).classList.add("loaded");
+  setPath(slot, info.pf);
+  renderChips(slot);
+  setActive(slot);
+}
+function renderChips(slot){
+  const info = data[slot].info;
+  const pct = info.count ? Math.floor(1000*info.named/info.count)/10 : 0;
+  $("chips"+slot).innerHTML =
+    `<span class="chip">${info.mode==="indice"?T("modeIdx"):T("modeScan")}</span>`+
+    `<span class="chip">${info.count.toLocaleString()} ${T("files")}</span>`+
+    `<span class="chip">${fmt(info.bytes)}</span>`+
+    `<span class="chip ${pct>=99?"ok":"warn"}">${pct}% ${T("named")}</span>`;
+}
+
+// ---------- abas por categoria
+function catLabel(c){ if (c === "*") return T("catAll"); if (c === UNNAMED) return T("catUnnamed"); return c.charAt(0).toUpperCase() + c.slice(1); }
+function renderTabs(){
+  const box = $("tabs"), d = active && data[active];
+  box.innerHTML = "";
+  box.style.display = d ? "flex" : "none";
+  if (!d) return;
+  const list = [["*", d.rows.length], ...[...d.cats.entries()].sort((a,b) => (a[0]===UNNAMED) - (b[0]===UNNAMED) || b[1]-a[1])];
+  for (const [c, n] of list) {
+    const b = document.createElement("button");
+    b.className = "tab" + (c === cat ? " on" : "");
+    b.innerHTML = `${catLabel(c)}<b>${n.toLocaleString()}</b>`;
+    b.onclick = () => { cat = c; d.cat = c; renderTabs(); applyFilter(); };
+    box.appendChild(b);
+  }
+}
+
+// ---------- lista
+function setActive(slot){
+  active = slot;
+  cat = data[slot] ? data[slot].cat : "*";
+  ["01","03"].forEach(s=>$("pack"+s).classList.toggle("active", s===slot));
+  lastClick = -1; renderTabs(); applyFilter(); refreshButtons();
+}
+function refreshButtons(){
+  const d = active && data[active], n = d ? d.sel.size : 0;
+  if(!busy){
+    $("bAll").disabled = !d; $("bSel").disabled = !n;
+    $("bRepack").disabled = !d || !d.info.repack; $("bReload").disabled = !d;
+  }
+  $("selN").textContent = n.toLocaleString();
+  $("selText").textContent = n ? `${n.toLocaleString()} ${T("selected")}` : "";
+  const inView = d ? view.reduce((k, i) => k + (d.sel.has(i) ? 1 : 0), 0) : 0;
+  $("chkAll").className = "chk" + (view.length && inView === view.length ? " on" : inView ? " part" : "");
+}
+function applyFilter(resetScroll = true){
+  const d = active && data[active];
+  $("empty").style.display = d ? "none" : "grid";
+  if(!d){ view=[]; render(); $("countText").textContent="—"; refreshButtons(); return; }
+  const q = $("q").value.trim().toLowerCase().replace(/\//g,"\\");
+  view = [];
+  const rows = d.rows;
+  for(let i=0;i<rows.length;i++){
+    const r = rows[i];
+    if(cat !== "*" && r[3] !== cat) continue;
+    if(filter==="named" && !r[2]) continue;
+    if(filter==="hash" && r[2]) continue;
+    if(q && !r[0].toLowerCase().includes(q)) continue;
+    view.push(i);
+  }
+  $("countText").textContent = `${view.length.toLocaleString()} ${T("of")} ${rows.length.toLocaleString()} ${T("files")}`;
+  if (resetScroll) $("list").scrollTop = 0;
+  render(); refreshButtons();
+}
+function render(){
+  const list=$("list"), sp=$("spacer");
+  sp.style.height = (view.length*ROW)+"px";
+  [...list.querySelectorAll(".row")].forEach(e=>e.remove());
+  const d = active && data[active]; if(!d) return;
+  const start = Math.max(0, Math.floor(list.scrollTop/ROW)-5), end = Math.min(view.length, start + Math.ceil(list.clientHeight/ROW)+10);
+  const frag = document.createDocumentFragment();
+  for(let v=start; v<end; v++){
+    const i=view[v], r=d.rows[i], el=document.createElement("div");
+    el.className = "row"+(d.sel.has(i)?" sel":""); el.style.top=(v*ROW)+"px"; el.dataset.v=v;
+    el.innerHTML = `<span class="chk"></span><span class="p ${r[2]?"":"hash"}"></span><span class="s">${fmt(r[1])}</span><span class="t">${ext(r[0])}</span>`;
+    el.children[1].textContent = r[0]; el.title = r[0];
+    frag.appendChild(el);
+  }
+  list.appendChild(frag);
+}
+function selectView(on){
+  const d = active && data[active]; if(!d) return;
+  if (on) view.forEach(i => d.sel.add(i)); else d.sel.clear();
+  render(); refreshButtons();
+}
+function toggleAll(){
+  const d = active && data[active]; if(!d || !view.length) return;
+  const all = view.every(i => d.sel.has(i));
+  view.forEach(i => all ? d.sel.delete(i) : d.sel.add(i));
+  render(); refreshButtons();
+}
+$("list").addEventListener("scroll", ()=>requestAnimationFrame(render));
+window.addEventListener("resize", render);
+$("list").addEventListener("click", e=>{
+  const row = e.target.closest(".row"); if(!row) return;
+  const d = data[active], v = +row.dataset.v, i = view[v];
+  if(e.shiftKey && lastClick>=0){
+    const on = !d.sel.has(i) || d.sel.has(view[lastClick]);
+    const [a,b]=[Math.min(lastClick,v),Math.max(lastClick,v)];
+    for(let k=a;k<=b;k++) on ? d.sel.add(view[k]) : d.sel.delete(view[k]);
+  } else { d.sel.has(i) ? d.sel.delete(i) : d.sel.add(i); }
+  lastClick = v;
+  render(); refreshButtons();
+});
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape" && $("overlay").classList.contains("show")) closeTour();
+  if(e.ctrlKey && e.key.toLowerCase()==="a" && document.activeElement!==$("q")){ e.preventDefault(); selectView(true); }
+});
+$("seg").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  [...$("seg").children].forEach(x=>x.classList.toggle("on", x===b)); filter=b.dataset.f; applyFilter();
+});
+$("lang").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) setLang(b.dataset.l); });
+
+// ---------- ações
+async function pickOut(){ const p = await api().pick_output(); if (p) onOut(p); }
+async function doExtract(onlySel){
+  if(!active) return;
+  if(!outDir){ await pickOut(); if(!outDir) return; }
+  const d = data[active];
+  const idx = onlySel ? [...d.sel].sort((a,b)=>a-b) : null;
+  api().extract(active, idx, $("over").checked, outDir);
+}
+function doRepack(){ if(active && confirm(T("confirmRepack",{s:active}))) api().repack(active); }
+
+// ---------- tutorial
+function tour(n){
+  step = Math.max(0, Math.min(TOUR.length-1, n));
+  const [title, body] = TOUR[step];
+  $("tIco").textContent = TOUR_ICONS[step];
+  $("tStep").textContent = T("tStep",{n:step+1,t:TOUR.length});
+  $("tTitle").textContent = title;
+  $("tBody").innerHTML = body;
+  $("tDots").innerHTML = TOUR.map((_,k)=>`<i class="${k===step?"on":""}"></i>`).join("");
+  $("tBack").style.visibility = step ? "visible" : "hidden";
+  $("tNext").textContent = step < TOUR.length-1 ? T("tNext") : T("tDone");
+  $("overlay").classList.add("show");
+}
+function closeTour(){ $("overlay").classList.remove("show"); store.set("tourSeen","1"); }
+
+window.addEventListener("pywebviewready", async ()=>{
+  if (!store.get("lang")) LANG = await api().get_lang();
+  api().set_lang(LANG); applyLang();
+  onOut(await api().get_output());
+  api().ready();
+  if (!store.get("tourSeen")) tour(0);
+});
+applyLang();
+</script>
+</body>
+</html>
